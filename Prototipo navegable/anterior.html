@@ -1,0 +1,596 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMAPA - Prototipo con Datos de Prueba</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 400: '#34d399', 500: '#10b981', 600: '#059669', 700: '#047857', 900: '#064e3b' },
+                        slate: { 850: '#1e293b', 950: '#020617' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+            color: #f8fafc;
+        }
+
+        .screen-view {
+            display: none;
+            opacity: 0;
+        }
+
+            .screen-view.active {
+                display: block;
+                opacity: 1;
+                animation: slideUp 0.35s ease-out forwards;
+            }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .figma-glass {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .figma-card {
+            background: rgba(30, 41, 59, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+            .figma-card:hover {
+                transform: translateY(-4px);
+                border-color: rgba(16, 185, 129, 0.4);
+                background: rgba(30, 41, 59, 0.6);
+                box-shadow: 0 12px 20px -8px rgba(16, 185, 129, 0.15);
+            }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: #10b981;
+            }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-500/30 selection:text-brand-400">
+
+    <header id="main-topbar" class="hidden sticky top-0 z-50 w-full figma-glass border-b border-slate-800/80 px-6 py-3.5 flex justify-between items-center shadow-xl">
+        <div class="flex items-center space-x-4">
+            <div onclick="navigateTo('view-dashboard')" class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-lg shadow-md shadow-brand-500/10 cursor-pointer hover:scale-105 transition-transform">🌱</div>
+            <div class="h-6 w-px bg-slate-800"></div>
+            <div>
+                <div class="text-[10px] font-bold text-brand-400 uppercase tracking-widest" id="topbar-screen-id">PANTALLA ACTIVA</div>
+                <h1 class="font-semibold text-sm text-slate-100 tracking-wide mt-0.5" id="topbar-screen-title">Dashboard Principal</h1>
+            </div>
+        </div>
+        <div class="flex items-center space-x-6">
+            <nav class="flex items-center space-x-4 text-xs font-medium text-slate-400">
+                <button onclick="navigateTo('view-dashboard')" class="hover:text-white transition-colors flex items-center space-x-1"><span>🏠</span> <span>Dashboard</span></button>
+                <span class="text-slate-800">/</span>
+                <button onclick="navigateTo('view-notificaciones')" class="hover:text-white transition-colors flex items-center space-x-1"><span>🔔</span> <span>Alertas</span></button>
+                <span class="text-slate-800">/</span>
+                <button onclick="navigateTo('view-auditoria')" class="hover:text-white transition-colors flex items-center space-x-1"><span>📋</span> <span>Auditoria</span></button>
+            </nav>
+            <div class="h-4 w-px bg-slate-800"></div>
+            <div onclick="navigateTo('view-perfil')" class="flex items-center space-x-2.5 cursor-pointer group">
+                <div class="w-7 h-7 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-300 group-hover:border-brand-500 transition-colors">LF</div>
+                <span class="text-xs text-slate-300 group-hover:text-white transition-colors font-medium">Lucas F.</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 p-4 md:p-8 w-full max-w-6xl mx-auto flex flex-col justify-start">
+
+        <div id="view-login" class="screen-view active max-w-sm mx-auto mt-16 w-full">
+            <div class="figma-glass rounded-2xl p-8 border border-slate-800 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-brand-400 to-brand-600"></div>
+                <div class="text-center mb-8">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center text-2xl shadow-lg shadow-brand-500/20 mb-4">🌱</div>
+                    <h2 class="text-xl font-bold text-white tracking-wide">SIMAPA AgTech</h2>
+                    <p class="text-xs text-slate-400 mt-1">Ecosistema de Inteligencia Botanica</p>
+                </div>
+                <form onsubmit="event.preventDefault(); navigateTo('view-dashboard');" class="space-y-4">
+                    <div>
+                        <label class="block text-[11px] font-medium text-slate-400 mb-1">Usuario Corporativo</label>
+                        <input type="email" value="lucas.fraguaga@simapa.ar" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3.5 py-2 text-xs text-white focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-medium text-slate-400 mb-1">Contraseña</label>
+                        <input type="password" value="••••••••" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3.5 py-2 text-xs text-white focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all">
+                    </div>
+                    <button type="submit" class="w-full bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-400 hover:to-brand-500 text-white font-semibold py-2.5 rounded-lg transition-all shadow-lg shadow-brand-500/15 text-xs mt-2">Ingresar al Sistema</button>
+                    <div class="text-center pt-3 border-t border-slate-800/60 mt-4">
+                        <button onclick="navigateTo('view-registro')" type="button" class="text-xs text-brand-400 hover:text-brand-300 transition-colors underline decoration-brand-500/20 underline-offset-4">No tienes cuenta, Registrarse</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="view-registro" class="screen-view max-w-lg mx-auto w-full mt-8">
+            <div class="figma-glass rounded-2xl p-7 space-y-5">
+                <div>
+                    <h2 class="text-lg font-bold text-white">Registro de Empresa / Cultivo</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Alta en base de datos `Empresas` y vinculación legal INASE/REPROCANN.</p>
+                </div>
+                <div class="space-y-3 text-xs">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-slate-400 mb-1">Razón Social</label>
+                            <input type="text" value="AgroBiotecnología S.A." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-200">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">CUIT</label>
+                            <input type="text" value="30-71648392-4" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-200">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Registro REPROCANN</label>
+                            <input type="text" value="REP-2026-0842" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-brand-400 font-mono">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Plan Contratado (SaaS)</label>
+                            <select class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-200">
+                                <option>Plan Profesional (Hasta 20 Nodos)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-end pt-2">
+                    <button onclick="navigateTo('view-login')" class="bg-brand-500 hover:bg-brand-600 text-white font-medium px-4 py-2 rounded-lg text-xs transition-colors">Guardar Empresa e Ir a Login</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-dashboard" class="screen-view space-y-6 w-full">
+            <div class="figma-glass rounded-2xl p-6 flex justify-between items-center border border-slate-800">
+                <div>
+                    <h2 class="text-xl font-bold text-white tracking-wide">Panel de Control Global</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Resumen de infraestructura activa (12 Nodos, 3 Lotes, 98% Salud).</p>
+                </div>
+                <button onclick="navigateTo('view-login')" class="bg-red-500/10 text-red-400 border border-red-500/20 px-3 py-1.5 rounded-lg text-xs hover:bg-red-500/20 transition-colors">Cerrar Sesión</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <button onclick="navigateTo('view-perfil')" class="figma-card rounded-xl p-5 text-left group">
+                    <div class="w-9 h-9 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-lg mb-3">👤</div>
+                    <h3 class="font-semibold text-sm text-slate-200 group-hover:text-brand-400">4/22: Perfil de Usuario</h3>
+                    <p class="text-[11px] text-slate-400 mt-1">Configuración de credenciales y roles</p>
+                </button>
+                <button onclick="navigateTo('view-nodos')" class="figma-card rounded-xl p-5 text-left group">
+                    <div class="w-9 h-9 rounded-lg bg-slate-500/10 text-slate-400 flex items-center justify-center text-lg mb-3">🔌</div>
+                    <h3 class="font-semibold text-sm text-slate-200 group-hover:text-brand-400">5/22: Gestión de Nodos</h3>
+                    <p class="text-[11px] text-slate-400 mt-1">Inventario de placas Wemos ESP32</p>
+                </button>
+                <button onclick="navigateTo('view-asistente')" class="figma-card rounded-xl p-5 text-left group border-dashed border border-slate-700/60 bg-slate-900/40">
+                    <div class="w-9 h-9 rounded-lg bg-brand-500/10 text-brand-400 flex items-center justify-center text-lg mb-3">➕</div>
+                    <h3 class="font-semibold text-sm text-slate-200 group-hover:text-brand-400">6/22: Asistente de Alta</h3>
+                    <p class="text-[11px] text-slate-400 mt-1">Vinculación de nuevas direcciones MAC</p>
+                </button>
+                <button onclick="navigateTo('view-telemetria')" class="figma-card rounded-xl p-5 text-left group">
+                    <div class="w-9 h-9 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center text-lg mb-3">📡</div>
+                    <h3 class="font-semibold text-sm text-slate-200 group-hover:text-brand-400">7/22: Telemetría Real</h3>
+                    <p class="text-[11px] text-slate-400 mt-1">Suscripción a tópicos MQTT en vivo</p>
+                </button>
+                <button onclick="navigateTo('view-graficos')" class="figma-card rounded-xl p-5 text-left group">
+                    <div class="w-9 h-9 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-lg mb-3">📈</div>
+                    <h3 class="font-semibold text-sm text-slate-200 group-hover:text-brand-400">8/22: Gráficos Históricos</h3>
+                    <p class="text-[11px] text-slate-400 mt-1">Consultas a tabla Telemetrias (SQL)</p>
+                </button>
+                <button onclick="navigateTo('view-comparativa')" class="figma-card rounded-xl p-5 text-left group">
+                    <div class="w-9 h-9 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center text-lg mb-3">⚖️</div>
+                    <h3 class="font-semibold text-sm text-slate-200 group-hover:text-brand-400">9/22: Comparativa Lotes</h3>
+                    <p class="text-[11px] text-slate-400 mt-1">Desvíos biológicos entre sectores</p>
+                </button>
+                <button onclick="navigateTo('view-sustrato')" class="figma-card rounded-xl p-5 text-left group">
+                    <div class="w-9 h-9 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center text-lg mb-3">🟤</div>
+                    <h3 class="font-semibold text-sm text-slate-200 group-hover:text-brand-400">10/22: Salud Sustrato</h3>
+                    <p class="text-[11px] text-slate-400 mt-1">Vectores críticos: pH y EC radicular</p>
+                </button>
+                <button onclick="navigateTo('view-retro-ml')" class="figma-card rounded-xl p-5 text-left group">
+                    <div class="w-9 h-9 rounded-lg bg-pink-500/10 text-pink-400 flex items-center justify-center text-lg mb-3">🧠</div>
+                    <h3 class="font-semibold text-sm text-slate-200 group-hover:text-brand-400">15/22: Retro ML</h3>
+                    <p class="text-[11px] text-slate-400 mt-1">Ajuste de pesos sinápticos de IA</p>
+                </button>
+                <button onclick="navigateTo('view-notificaciones')" class="figma-card rounded-xl p-5 text-left group border border-amber-500/20 bg-amber-500/5">
+                    <div class="w-9 h-9 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center text-lg mb-3">🔔</div>
+                    <h3 class="font-semibold text-sm text-slate-200 group-hover:text-brand-400">12/22: Centro Alertas</h3>
+                    <p class="text-[11px] text-slate-400 mt-1">Disparo de eventos por umbrales</p>
+                </button>
+                <button onclick="navigateTo('view-auditoria')" class="figma-card rounded-xl p-5 text-left group border border-brand-500/20 bg-brand-500/5">
+                    <div class="w-9 h-9 rounded-lg bg-brand-500/10 text-brand-400 flex items-center justify-center text-lg mb-3">📋</div>
+                    <h3 class="font-semibold text-sm text-slate-200 group-hover:text-brand-400">22/22: Centro Auditoria</h3>
+                    <p class="text-[11px] text-slate-400 mt-1">Reportes GlobalGAP y firmas digitales</p>
+                </button>
+            </div>
+        </div>
+
+        <div id="view-perfil" class="screen-view max-w-xl mx-auto w-full">
+            <div class="figma-glass rounded-2xl p-6 space-y-4">
+                <h3 class="text-sm font-bold text-white mb-2">Datos de la entidad `Usuario` (DER)</h3>
+                <div class="grid grid-cols-2 gap-4 text-xs">
+                    <div><label class="text-slate-400">Nombre</label><input type="text" value="Lucas" class="w-full bg-slate-900 border border-slate-800 rounded p-2 text-white mt-1" readonly></div>
+                    <div><label class="text-slate-400">Apellido</label><input type="text" value="Fraguaga" class="w-full bg-slate-900 border border-slate-800 rounded p-2 text-white mt-1" readonly></div>
+                    <div><label class="text-slate-400">Email (ID Login)</label><input type="text" value="lucas.fraguaga@simapa.ar" class="w-full bg-slate-900 border border-slate-800 rounded p-2 text-white mt-1" readonly></div>
+                    <div><label class="text-slate-400">ID Rol Asignado</label><input type="text" value="1 - Administrador Global" class="w-full bg-slate-900 border border-slate-800 rounded p-2 text-brand-400 font-bold mt-1" readonly></div>
+                </div>
+                <button onclick="navigateTo('view-dashboard')" class="mt-4 text-xs bg-slate-800 text-slate-300 px-4 py-2 rounded-lg hover:bg-slate-700">Guardar Cambios</button>
+            </div>
+        </div>
+
+        <div id="view-nodos" class="screen-view w-full">
+            <div class="figma-glass rounded-2xl p-6 space-y-4">
+                <h3 class="text-sm font-bold text-white mb-4">Inventario de Hardware (Tabla: `NodosIoT`)</h3>
+                <div class="bg-slate-900/60 rounded-xl border border-slate-800 overflow-hidden">
+                    <table class="w-full text-left text-xs text-slate-300">
+                        <thead class="bg-slate-800/80 text-slate-400"><tr><th class="p-3">MAC Address</th><th class="p-3">Alias</th><th class="p-3">Estado Red</th><th class="p-3">ID Lote (FK)</th></tr></thead>
+                        <tbody class="divide-y divide-slate-800">
+                            <tr><td class="p-3 font-mono text-brand-400">A1:B2:C3:D4:E5:01</td><td class="p-3">Wemos_Flora_1</td><td class="p-3"><span class="px-2 py-1 bg-emerald-500/20 text-emerald-400 rounded">Online WSS</span></td><td class="p-3">Lote A (Floración)</td></tr>
+                            <tr><td class="p-3 font-mono text-brand-400">A1:B2:C3:D4:E5:02</td><td class="p-3">Wemos_Vege_1</td><td class="p-3"><span class="px-2 py-1 bg-emerald-500/20 text-emerald-400 rounded">Online WSS</span></td><td class="p-3">Lote B (Vegetativo)</td></tr>
+                            <tr><td class="p-3 font-mono text-slate-500">A1:B2:C3:D4:E5:03</td><td class="p-3">Wemos_Secado_1</td><td class="p-3"><span class="px-2 py-1 bg-red-500/20 text-red-400 rounded">Offline</span></td><td class="p-3">Lote C (Secadero)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-asistente" class="screen-view max-w-xl mx-auto w-full">
+            <div class="figma-glass rounded-2xl p-6 space-y-4">
+                <h3 class="text-sm font-bold text-white mb-2">Inyección de nueva placa IoT (Generación de Credenciales MQTT)</h3>
+                <div class="space-y-3 text-xs">
+                    <div><label class="text-slate-400">Dirección MAC del Microcontrolador</label><input type="text" value="FF:EE:DD:CC:BB:AA" class="w-full bg-slate-900 border border-slate-800 rounded p-2 text-white font-mono mt-1"></div>
+                    <div><label class="text-slate-400">Alias Físico</label><input type="text" value="Wemos_Flora_2" class="w-full bg-slate-900 border border-slate-800 rounded p-2 text-white mt-1"></div>
+                    <div><label class="text-slate-400">Asignar a Lote (FK)</label><select class="w-full bg-slate-900 border border-slate-800 rounded p-2 text-white mt-1"><option>Lote A (Floración)</option></select></div>
+                </div>
+                <button onclick="navigateTo('view-nodos')" class="bg-brand-500 text-slate-900 font-bold px-4 py-2 rounded text-xs mt-2">Registrar en DB e Iniciar Handshake</button>
+            </div>
+        </div>
+
+        <div id="view-telemetria" class="screen-view w-full">
+            <div class="figma-glass rounded-2xl p-6 space-y-6">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-sm font-bold text-white">Stream de Datos en Vivo (Lote A - Flora)</h3>
+                    <span class="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded-full animate-pulse border border-emerald-500/30">WebSocket Activo</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800"><p class="text-xs text-slate-400">Temperatura</p><p class="text-2xl font-bold text-white mt-1">24.5 °C</p></div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800"><p class="text-xs text-slate-400">Humedad (VPD 1.1)</p><p class="text-2xl font-bold text-white mt-1">58.2 %</p></div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800"><p class="text-xs text-slate-400">pH Sustrato</p><p class="text-2xl font-bold text-brand-400 mt-1">6.2</p></div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800"><p class="text-xs text-slate-400">Conductividad (EC)</p><p class="text-2xl font-bold text-brand-400 mt-1">1.8 mS</p></div>
+                </div>
+                <div class="bg-[#0d1117] p-3 rounded border border-slate-800 font-mono text-[10px] text-slate-400 space-y-1">
+                    <p class="text-emerald-400">> Recepción Payload MQTT [Tópico: simapa/lotea/telemetria]</p>
+                    <p>{"timestamp": "1692284501", "mac": "A1:B2:C3:D4:E5:01", "temp": 24.5, "hum": 58.2, "ph": 6.2, "ec": 1.8}</p>
+                    <p>{"timestamp": "1692284506", "mac": "A1:B2:C3:D4:E5:01", "temp": 24.5, "hum": 58.1, "ph": 6.2, "ec": 1.8}</p>
+                    <p class="text-slate-500 animate-pulse">> Esperando nuevo frame...</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-graficos" class="screen-view w-full">
+            <div class="figma-glass rounded-2xl p-6 space-y-4">
+                <div class="flex space-x-4 mb-2 text-xs">
+                    <select class="bg-slate-900 border border-slate-800 rounded p-2 text-white"><option>Variable: Temperatura vs pH</option></select>
+                    <select class="bg-slate-900 border border-slate-800 rounded p-2 text-white"><option>Rango: Últimos 7 Días</option></select>
+                </div>
+                <div class="h-48 bg-slate-900/80 rounded-xl border border-slate-800 flex items-end justify-around p-4">
+                    <div class="w-8 bg-brand-600 rounded-t h-[40%] relative"><span class="absolute -top-5 text-[10px] text-slate-400">Lun</span></div>
+                    <div class="w-8 bg-brand-500 rounded-t h-[60%] relative"><span class="absolute -top-5 text-[10px] text-slate-400">Mar</span></div>
+                    <div class="w-8 bg-brand-400 rounded-t h-[80%] relative"><span class="absolute -top-5 text-[10px] text-slate-400">Mie</span></div>
+                    <div class="w-8 bg-red-400 rounded-t h-[95%] relative"><span class="absolute -top-5 text-[10px] text-slate-400">Jue</span></div>
+                    <div class="w-8 bg-brand-500 rounded-t h-[50%] relative"><span class="absolute -top-5 text-[10px] text-slate-400">Vie</span></div>
+                </div>
+                <p class="text-xs text-slate-400 text-center">Extracción de 14,400 registros de la tabla `Telemetrias`.</p>
+            </div>
+        </div>
+
+        <div id="view-comparativa" class="screen-view w-full">
+            <div class="figma-glass rounded-2xl p-6 space-y-6">
+                <h3 class="text-sm font-bold text-white">Análisis de Desvíos: Lote A vs Lote B</h3>
+                <div class="grid grid-cols-2 gap-6 text-xs text-slate-300">
+                    <div class="bg-slate-900/80 p-4 rounded border border-purple-500/30">
+                        <h4 class="font-bold text-purple-400 border-b border-slate-700 pb-2 mb-2">Lote A (Purple Haze)</h4>
+                        <p>Temperatura Promedio: 24.1 °C</p>
+                        <p>Rendimiento Estimado: 120 Kg</p>
+                        <p class="text-emerald-400 mt-2">✓ Desvíos mínimos</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded border border-indigo-500/30">
+                        <h4 class="font-bold text-indigo-400 border-b border-slate-700 pb-2 mb-2">Lote B (OG Kush)</h4>
+                        <p>Temperatura Promedio: 26.8 °C</p>
+                        <p>Rendimiento Estimado: 85 Kg</p>
+                        <p class="text-red-400 mt-2">⚠ Estrés calórico detectado</p>
+                    </div>
+                </div>
+                <button onclick="navigateTo('view-genetica')" class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-medium text-xs px-5 py-2.5 rounded-lg shadow-md hover:opacity-90">Ver Parámetros Base por Genética (16/22)</button>
+            </div>
+        </div>
+
+        <div id="view-sustrato" class="screen-view w-full">
+            <div class="figma-glass rounded-2xl p-6 space-y-4">
+                <h3 class="text-sm font-bold text-white">Monitoreo Analítico de Zona Radicular (Rockwool / Coco)</h3>
+                <div class="grid grid-cols-3 gap-4 text-center">
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-amber-500/40">
+                        <p class="text-[10px] text-amber-400 uppercase">pH de Drenaje</p>
+                        <p class="text-3xl font-bold text-white mt-1">5.8</p>
+                        <p class="text-[10px] text-slate-400 mt-1">Límite Inf: 5.5 | Límite Sup: 6.5</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-brand-500/40">
+                        <p class="text-[10px] text-brand-400 uppercase">EC Acumulada</p>
+                        <p class="text-3xl font-bold text-white mt-1">2.1</p>
+                        <p class="text-[10px] text-slate-400 mt-1">Bloqueo de sales en 2.5</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-blue-500/40">
+                        <p class="text-[10px] text-blue-400 uppercase">Humedad Sustrato (VWC)</p>
+                        <p class="text-3xl font-bold text-white mt-1">62%</p>
+                        <p class="text-[10px] text-slate-400 mt-1">Saturación óptima</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-genetica" class="screen-view max-w-xl mx-auto w-full">
+            <div class="figma-glass rounded-2xl p-6 space-y-4 border border-purple-500/20">
+                <h3 class="text-sm font-bold text-purple-400">Configuración Base (Tabla: `Genetica`)</h3>
+                <div class="space-y-3 text-xs">
+                    <div class="bg-slate-900 p-3 rounded border border-slate-800">
+                        <p class="font-bold text-white">ID 1: Purple Haze (Sativa)</p>
+                        <p class="text-slate-400 mt-1">Temp Óptima: 22-26°C | pH Óptimo: 6.0 | EC Óptima: 1.5</p>
+                    </div>
+                    <div class="bg-slate-900 p-3 rounded border border-slate-800">
+                        <p class="font-bold text-white">ID 2: OG Kush (Híbrida)</p>
+                        <p class="text-slate-400 mt-1">Temp Óptima: 20-24°C | pH Óptimo: 6.2 | EC Óptima: 1.8</p>
+                    </div>
+                </div>
+                <button onclick="navigateTo('view-comparativa')" class="text-xs bg-slate-800 text-slate-300 px-4 py-2 rounded-lg hover:bg-slate-700">← Volver a Comparativa</button>
+            </div>
+        </div>
+
+        <div id="view-notificaciones" class="screen-view w-full space-y-4">
+            <div class="figma-glass rounded-2xl p-6 border border-slate-800">
+                <h3 class="text-base font-bold text-white mb-4">Eventos y Excepciones Recientes</h3>
+                <div class="space-y-2 mb-6">
+                    <div class="bg-red-500/10 border-l-4 border-red-500 p-3 rounded-r text-xs flex justify-between items-center">
+                        <div><span class="font-bold text-red-400">CRÍTICO:</span> Temperatura Lote B en 31°C (Umbral superado).</div><span class="text-slate-500">Hace 10 min</span>
+                    </div>
+                    <div class="bg-amber-500/10 border-l-4 border-amber-500 p-3 rounded-r text-xs flex justify-between items-center">
+                        <div><span class="font-bold text-amber-400">ADVERTENCIA:</span> Caída de pH a 5.4 en tanque principal.</div><span class="text-slate-500">Hace 45 min</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <button onclick="navigateTo('view-umbrales')" class="figma-card rounded-xl p-4 text-left"><div class="text-lg mb-2">⚙️</div><h4 class="font-semibold text-xs text-slate-200">11/22: Modificar Umbrales</h4></button>
+                    <button onclick="navigateTo('view-alertas-ml')" class="figma-card rounded-xl p-4 text-left"><div class="text-lg mb-2">🤖</div><h4 class="font-semibold text-xs text-slate-200">13/22: Ver Alertas Predictivas</h4></button>
+                    <button onclick="navigateTo('view-recomendaciones')" class="figma-card rounded-xl p-4 text-left"><div class="text-lg mb-2">💡</div><h4 class="font-semibold text-xs text-slate-200">14/22: Ver Recomendaciones</h4></button>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-umbrales" class="screen-view max-w-xl mx-auto w-full">
+            <div class="figma-glass rounded-2xl p-6 space-y-4 border border-slate-800">
+                <h3 class="text-sm font-bold text-white">Definición de Límites Duros (Alertas Basadas en Reglas)</h3>
+                <div class="grid grid-cols-2 gap-4 text-xs">
+                    <div><label class="text-slate-400">Temp Mínima (°C)</label><input type="number" value="18" class="w-full bg-slate-900 border border-slate-800 rounded p-2 text-white mt-1"></div>
+                    <div><label class="text-slate-400">Temp Máxima (°C)</label><input type="number" value="28" class="w-full bg-slate-900 border border-slate-800 rounded p-2 text-white mt-1"></div>
+                    <div><label class="text-slate-400">pH Mínimo</label><input type="number" value="5.5" class="w-full bg-slate-900 border border-slate-800 rounded p-2 text-white mt-1"></div>
+                    <div><label class="text-slate-400">pH Máximo</label><input type="number" value="6.5" class="w-full bg-slate-900 border border-slate-800 rounded p-2 text-white mt-1"></div>
+                </div>
+                <button onclick="navigateTo('view-notificaciones')" class="bg-brand-500 text-slate-900 font-bold px-4 py-2 rounded text-xs mt-2">Actualizar Parámetros (SQL Update)</button>
+            </div>
+        </div>
+
+        <div id="view-alertas-ml" class="screen-view max-w-xl mx-auto w-full">
+            <div class="figma-glass rounded-2xl p-6 space-y-4 border border-red-500/30">
+                <h3 class="text-sm font-bold text-red-400">Motor de Inferencia Predictiva (Machine Learning)</h3>
+                <div class="bg-slate-900 p-4 rounded-xl border border-red-500/20 space-y-2 text-xs">
+                    <div class="flex justify-between font-bold text-white"><span>Riesgo de Botrytis (Hongo) detectado en Lote A</span><span class="text-red-400">88% Probabilidad</span></div>
+                    <p class="text-slate-400">El modelo analizó las series temporales de los últimos 3 días. La combinación de alta humedad nocturna (70%+) y bajadas bruscas de temperatura ha creado un patrón de alto riesgo para la aparición de vectores micóticos en las próximas 48 horas.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-recomendaciones" class="screen-view max-w-xl mx-auto w-full">
+            <div class="figma-glass rounded-2xl p-6 space-y-4 border border-amber-500/30">
+                <h3 class="text-sm font-bold text-amber-400">Sistema Experto: Mitigación Automática</h3>
+                <div class="bg-slate-900 p-4 rounded-xl border border-amber-500/20 text-xs text-slate-300">
+                    <p class="font-bold text-white mb-2">Para contrarrestar el riesgo de Botrytis (Alerta ML-102):</p>
+                    <ul class="list-disc pl-4 space-y-1">
+                        <li>Encender los extractores al 100% durante el ciclo nocturno (Luces off).</li>
+                        <li>Activar deshumidificador preventivo configurado al 45% HR.</li>
+                        <li>Aplicar fungicida orgánico foliar de manera preventiva hoy.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-retro-ml" class="screen-view max-w-xl mx-auto w-full">
+            <div class="figma-glass rounded-2xl p-6 space-y-4 border border-pink-500/30">
+                <h3 class="text-sm font-bold text-pink-400">Caliibración de Pesos Sinápticos (Feedback Loop)</h3>
+                <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-xs">
+                    <p class="font-bold text-white">Validación de la Predicción ID: #ML-102 (Riesgo Botrytis)</p>
+                    <p class="text-slate-400 mt-1 mb-3">Han pasado 48hs desde la alerta. ¿Se detectó el hongo físicamente en la planta?</p>
+                    <div class="flex space-x-3">
+                        <button class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 px-4 py-2 rounded hover:bg-emerald-500/30">Sí, predicción correcta</button>
+                        <button class="bg-red-500/20 text-red-400 border border-red-500/40 px-4 py-2 rounded hover:bg-red-500/30">No, falso positivo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-auditoria" class="screen-view w-full space-y-6">
+            <div class="figma-glass rounded-2xl p-6 border border-brand-500/20 bg-brand-500/5">
+                <div class="flex justify-between items-center mb-4">
+                    <div>
+                        <h3 class="text-base font-bold text-white mb-1">Módulo Legal y Regulatorio ARICCAME / GlobalGAP</h3>
+                        <p class="text-xs text-slate-400">Estado global de cumplimiento de la empresa.</p>
+                    </div>
+                    <div class="text-center p-3 rounded-full border border-brand-500/50 bg-brand-500/10">
+                        <p class="text-2xl font-bold text-brand-400">96%</p>
+                        <p class="text-[9px] uppercase text-slate-300 tracking-wider">Score Legal</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <button onclick="navigateTo('view-libro')" class="figma-card rounded-xl p-5 text-left"><h4 class="font-semibold text-xs text-white">17/22: Libro de Campo</h4><p class="text-[10px] text-brand-400 mt-1">2 Firmas Pendientes</p></button>
+                    <button onclick="navigateTo('view-lotes')" class="figma-card rounded-xl p-5 text-left"><h4 class="font-semibold text-xs text-white">18/22: Gestión Lotes</h4><p class="text-[10px] text-slate-400 mt-1">3 Lotes Activos</p></button>
+                    <button onclick="navigateTo('view-config-reportes')" class="figma-card rounded-xl p-5 text-left"><h4 class="font-semibold text-xs text-white">19/22: Config. Reportes</h4><p class="text-[10px] text-slate-400 mt-1">Formatos y variables</p></button>
+                    <button onclick="navigateTo('view-previsualizacion')" class="figma-card rounded-xl p-5 text-left"><h4 class="font-semibold text-xs text-white">20/22: Previsualización</h4><p class="text-[10px] text-slate-400 mt-1">Borrador GlobalGAP</p></button>
+                    <button onclick="navigateTo('view-exportacion')" class="figma-card rounded-xl p-5 text-left"><h4 class="font-semibold text-xs text-white">21/22: Exportación Datos</h4><p class="text-[10px] text-slate-400 mt-1">Extracción Binaria</p></button>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-libro" class="screen-view w-full">
+            <div class="figma-glass rounded-2xl p-6 space-y-4">
+                <h3 class="text-sm font-bold text-white">Registro de Actividades y Firma Criptográfica</h3>
+                <div class="bg-slate-900/80 rounded border border-slate-800 overflow-hidden text-xs">
+                    <table class="w-full text-left text-slate-300">
+                        <thead class="bg-slate-800/80 text-slate-400"><tr><th class="p-3">Fecha</th><th class="p-3">Labor (Acción)</th><th class="p-3">Responsable</th><th class="p-3">Sello Criptográfico SHA-256</th></tr></thead>
+                        <tbody class="divide-y divide-slate-800">
+                            <tr><td class="p-3">16/08/2026</td><td class="p-3">Poda Apical (Lote A)</td><td class="p-3">Lucas F.</td><td class="p-3 font-mono text-[10px] text-brand-400 truncate max-w-[200px]">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</td></tr>
+                            <tr><td class="p-3">15/08/2026</td><td class="p-3">Fumigación Orgánica (Lote B)</td><td class="p-3">Lucas F.</td><td class="p-3 font-mono text-[10px] text-slate-500">Pendiente de firma...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button class="bg-brand-500 text-slate-900 font-bold px-4 py-2 rounded text-xs mt-2">Firmar Registros Pendientes</button>
+            </div>
+        </div>
+
+        <div id="view-lotes" class="screen-view w-full">
+            <div class="figma-glass rounded-2xl p-6 space-y-4">
+                <h3 class="text-sm font-bold text-white">Ciclo de Vida de los Cultivos (Tabla: `Lotes`)</h3>
+                <div class="grid grid-cols-2 gap-4 text-xs text-slate-300">
+                    <div class="bg-slate-900/60 p-4 rounded border border-slate-800">
+                        <h4 class="font-bold text-brand-400 text-sm">Lote A</h4>
+                        <p class="mt-1">Estado: <span class="text-brand-400">Abierto (Floración)</span></p>
+                        <p>Fecha Inicio: 01/06/2026</p>
+                        <p>Superficie: 200 m2</p>
+                        <button class="mt-3 bg-red-500/20 text-red-400 px-3 py-1 rounded border border-red-500/30">Cerrar Lote (Cosechar)</button>
+                    </div>
+                    <div class="bg-slate-900/60 p-4 rounded border border-slate-800">
+                        <h4 class="font-bold text-slate-400 text-sm">Lote Historico X</h4>
+                        <p class="mt-1">Estado: <span class="text-slate-500">Cerrado</span></p>
+                        <p>Rendimiento Final: 110 Kg</p>
+                        <p>Cierre de Trazabilidad OK</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-config-reportes" class="screen-view max-w-xl mx-auto w-full">
+            <div class="figma-glass rounded-2xl p-6 space-y-4 border border-slate-800">
+                <h3 class="text-sm font-bold text-white">Parametrización de Extracción</h3>
+                <div class="space-y-3 text-xs">
+                    <div>
+                        <label class="text-slate-400 block mb-1">Variables a incluir</label>
+                        <div class="flex space-x-4"><label><input type="checkbox" checked> Temp/Hum</label><label><input type="checkbox" checked> Libro Campo</label><label><input type="checkbox"> Alertas ML</label></div>
+                    </div>
+                    <div><label class="text-slate-400">Formato de Salida</label><select class="w-full bg-slate-900 border border-slate-800 rounded p-2 text-white mt-1"><option>Documento Legal (PDF)</option><option>Planilla (XLSX)</option></select></div>
+                </div>
+                <button onclick="navigateTo('view-auditoria')" class="bg-slate-800 text-slate-300 px-4 py-2 rounded text-xs mt-2">Guardar Plantilla</button>
+            </div>
+        </div>
+
+        <div id="view-previsualizacion" class="screen-view w-full">
+            <div class="figma-glass rounded-2xl p-6 space-y-4">
+                <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+                    <h3 class="text-sm font-bold text-white">Borrador de Auditoría: Estándar GlobalG.A.P. v5.4</h3>
+                    <span class="text-xs bg-brand-500/20 text-brand-400 px-2 py-1 rounded">Aprobación Proyectada</span>
+                </div>
+                <div class="space-y-2 text-xs text-slate-300">
+                    <div class="flex justify-between bg-slate-900 p-2 rounded"><p>AF.1 - Historial y Manejo del Sitio</p><p class="text-emerald-400">✓ Cumple (100%)</p></div>
+                    <div class="flex justify-between bg-slate-900 p-2 rounded"><p>CB.1 - Material de Propagación</p><p class="text-emerald-400">✓ Cumple (100%)</p></div>
+                    <div class="flex justify-between bg-slate-900 p-2 border border-red-500/30 rounded"><p>FV.1 - Manejo de Suelos y Sustratos</p><p class="text-red-400">⚠ Firma pendiente en Libro</p></div>
+                </div>
+                <button class="bg-slate-800 text-slate-500 px-4 py-2 rounded text-xs mt-2 cursor-not-allowed">Sellar y Generar PDF (Deshabilitado por FV.1)</button>
+            </div>
+        </div>
+
+        <div id="view-exportacion" class="screen-view max-w-xl mx-auto w-full">
+            <div class="figma-glass rounded-2xl p-6 space-y-4">
+                <h3 class="text-sm font-bold text-white">Compilación Binaria de Datasets</h3>
+                <div class="bg-slate-900/80 p-4 rounded border border-slate-800 text-xs text-slate-300 flex items-center justify-between">
+                    <div>
+                        <p class="font-bold text-white">Dataset: Telemetrias_Agosto_2026.csv</p>
+                        <p class="text-slate-400">Columnas: timestamp, lote_id, temp, hum, ph, ec.</p>
+                        <p class="text-slate-400 mt-1">Peso estimado: 14.5 MB</p>
+                    </div>
+                    <button class="bg-brand-500 text-slate-900 font-bold px-4 py-2 rounded text-xs shadow-lg shadow-brand-500/20">⬇ Descargar ZIP</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function navigateTo(viewId) {
+            document.querySelectorAll('.screen-view').forEach(view => { view.classList.remove('active'); });
+            const targetScreen = document.getElementById(viewId);
+            if(targetScreen) { targetScreen.classList.add('active'); }
+            const topbar = document.getElementById('main-topbar');
+            if(viewId === 'view-login' || viewId === 'view-registro') { topbar.classList.add('hidden'); } else { topbar.classList.remove('hidden'); }
+
+            const screenMetaData = {
+                'view-dashboard': { id: 'PANTALLA 3/22', title: 'Dashboard Principal (Acceso Maestro)' },
+                'view-perfil': { id: 'PANTALLA 4/22', title: 'Perfil de Usuario (Gestion de Identidad)' },
+                'view-nodos': { id: 'PANTALLA 5/22', title: 'Gestión y Estado de Nodos IoT' },
+                'view-asistente': { id: 'PANTALLA 6/22', title: 'Asistente de Alta de Nuevo Nodo' },
+                'view-telemetria': { id: 'PANTALLA 7/22', title: 'Telemetría en Tiempo Real (WSS/MQTT)' },
+                'view-graficos': { id: 'PANTALLA 8/22', title: 'Gráficos Históricos Avanzados' },
+                'view-comparativa': { id: 'PANTALLA 9/22', title: 'Comparativa de Rendimiento entre Lotes' },
+                'view-sustrato': { id: 'PANTALLA 10/22', title: 'Tablero de Salud del Sustrato' },
+                'view-umbrales': { id: 'PANTALLA 11/22', title: 'Configuración de Umbrales Críticos' },
+                'view-notificaciones': { id: 'PANTALLA 12/22', title: 'Centro de Notificaciones y Alarmas' },
+                'view-alertas-ml': { id: 'PANTALLA 13/22', title: 'Panel de Alertas Inteligentes (Predictivo ML)' },
+                'view-recomendaciones': { id: 'PANTALLA 14/22', title: 'Recomendaciones Accionables' },
+                'view-retro-ml': { id: 'PANTALLA 15/22', title: 'Retroalimentación del Modelo Analitico' },
+                'view-genetica': { id: 'PANTALLA 16/22', title: 'Configuración de Parámetros por Genética' },
+                'view-libro': { id: 'PANTALLA 17/22', title: 'Libro de Campo Digital (Sello SHA-256)' },
+                'view-lotes': { id: 'PANTALLA 18/22', title: 'Gestión de Lotes y Trazabilidad' },
+                'view-config-reportes': { id: 'PANTALLA 19/22', title: 'Configurador de Reportes de Auditoría' },
+                'view-previsualizacion': { id: 'PANTALLA 20/22', title: 'Previsualización de Reporte GlobalGAP' },
+                'view-exportacion': { id: 'PANTALLA 21/22', title: 'Exportación de Datos para Investigación' },
+                'view-auditoria': { id: 'PANTALLA 22/22', title: 'Centro de Auditoría GlobalGAP (Distribuidor)' }
+            };
+
+            const meta = screenMetaData[viewId];
+            if(meta) {
+                document.getElementById('topbar-screen-id').innerText = meta.id;
+                document.getElementById('topbar-screen-title').innerText = meta.title;
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
